@@ -406,7 +406,7 @@ md.addEventListener('click',function(e){if(e.target===md)cl()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
 function sc(){fb.classList.toggle('on',window.scrollY>300)}
 window.addEventListener('scroll',sc);sc();
-var ct=document.querySelector('.rvpk .cta[href="#pedido"]');if(ct)ct.addEventListener('click',function(e){e.preventDefault();op()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#pedido"]');if(a){e.preventDefault();op()} });
 document.getElementById('pedido').addEventListener('submit',function(e){e.preventDefault();
 if(!sel){ms.textContent='Primero elige un paquete en la parte de arriba.';return}
 var f=['rvn','rvt','rvd','rvc','rve','rvz'].map(function(i){return document.getElementById(i)});
