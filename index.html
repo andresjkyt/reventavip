@@ -343,7 +343,7 @@ h2.rot em{font-style:normal;background:linear-gradient(90deg,#ffd25a,#ff3d9a);-w
 <div class="lst">
 <div class="pr hot top"><i class="dm"></i><span class="pc"><b>100</b> piezas<small class="tn">VIP</small><span class="pz">$28 por pieza <span class="sv">&minus;53%</span></span></span><em>Mejor margen</em><span class="pp">$2,800 USD</span></div>
 <div class="pr hot"><i class="dm"></i><span class="pc"><b>50</b> piezas<small class="tn">Pro</small><span class="pz">$34 por pieza <span class="sv">&minus;43%</span></span></span><em>Mejor margen</em><span class="pp">$1,700 USD</span></div>
-<div class="pr"><i class="dm"></i><span class="pc"><b>25</b> piezas<small class="tn">Crecimiento</small><span class="pz">$40 por pieza <span class="sv">&minus;33%</span></span></span><span class="pp">$1,000 USD</span></div>
+<div class="pr hot"><i class="dm"></i><span class="pc"><b>25</b> piezas<small class="tn">Crecimiento</small><span class="pz">$40 por pieza <span class="sv">&minus;33%</span></span></span><em>Mejor margen</em><span class="pp">$1,000 USD</span></div>
 <div class="pr"><i class="dm"></i><span class="pc"><b>10</b> piezas<small class="tn">Inicio</small><span class="pz">$46 por pieza <span class="sv">&minus;23%</span></span></span><span class="pp">$460 USD</span></div>
 <div class="pr"><i class="dm"></i><span class="pc"><b>5</b> piezas<small class="tn">Prueba</small><span class="pz">$60 por pieza</span></span><span class="pp">$300 USD</span></div>
 </div>
@@ -527,6 +527,25 @@ ms.textContent='';window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t)
 .rvtr .ct a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:'Anton',sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:16px;padding:13px 28px;border-radius:999px;color:#fff;background:#16c784;box-shadow:0 6px 22px rgba(22,199,132,.4)}
 @media(max-width:700px){.rvtr .st{grid-template-columns:1fr 1fr}.rvtr .gr{grid-template-columns:1fr}.rvtr .rd{grid-template-columns:1fr 1fr;row-gap:26px}.rvtr .rd:before{display:none} }
 </style>
+<section class="rvsec rvgn" id="ganas"><div class="w"><h2>¿Cuánto <b>ganas</b>?</h2><p class="sub">Elige tu paquete y el precio al que vendes cada pieza. Así te haces una idea de tu ganancia.</p>
+<div class="bx"><label class="l">1. ¿Qué paquete eliges?</label><div class="ch" id="gnch"></div>
+<label class="l">2. ¿A cuánto vendes cada pieza? <b id="gnpv"></b></label><input type="range" id="gnr" min="50" max="150" step="5" value="100" aria-label="Precio de venta por pieza"><div class="qk"><button type="button" data-p="80">Vendo a $80</button><button type="button" data-p="100">Vendo a $100</button></div>
+<div class="res"><small>Tu ganancia con este paquete</small><strong id="gnx"></strong><p id="gnt"></p></div>
+<div class="g3"><div><b id="gn1"></b><span>inviertes</span></div><div><b id="gn2"></b><span>vendes en total</span></div><div><b id="gn3"></b><span>ganas por pieza</span></div></div>
+<p class="nt">Es un cálculo de ejemplo con el precio que tú elijas. Tu resultado depende de lo que vendas y a qué precio.</p>
+<a class="go" href="#paquetes">Elegir mi paquete</a></div></div></section>
+<script>(function(){var P=[[5,300],[10,460],[25,1000],[50,1700],[100,2800]],i=1,pr=100;
+function m(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+var ch=document.getElementById('gnch'),r=document.getElementById('gnr');
+P.forEach(function(p,k){var b=document.createElement('button');b.type='button';b.innerHTML=p[0]+'<small>pzs</small>';b.addEventListener('click',function(){i=k;draw()});ch.appendChild(b)});
+function draw(){var n=P[i][0],c=P[i][1],inc=n*pr,g=inc-c;var bs=ch.children;for(var k=0;k<bs.length;k++)bs[k].classList.toggle('on',k===i);
+document.getElementById('gnpv').textContent=m(pr);document.getElementById('gnx').textContent=(g<0?'-':'')+m(Math.abs(g));
+document.getElementById('gnt').textContent=g<0?'A este precio no cubres tu inversión. Sube el precio de venta.':'Compras '+n+' piezas por '+m(c)+' y las vendes a '+m(pr)+' cada una.';
+document.getElementById('gn1').textContent=m(c);document.getElementById('gn2').textContent=m(inc);document.getElementById('gn3').textContent=m(g/n);
+var q=document.querySelectorAll('.rvgn .qk button');for(var k=0;k<q.length;k++)q[k].style.background=(+q[k].getAttribute('data-p')===pr)?'rgba(45,226,208,.3)':''}
+r.addEventListener('input',function(){pr=+r.value;draw()});
+document.querySelectorAll('.rvgn .qk button').forEach(function(b){b.addEventListener('click',function(){pr=+b.getAttribute('data-p');r.value=pr;draw()})});
+draw()})();</script>
 <section class="rvsec rvcat" id="productos"><button type="button" class="cx" id="rvcx" aria-label="Cerrar">&times;</button><div class="w"><h2>Productos</h2><p class="sub">Elige tus perfumes por marca. Mientras más piezas agregues, menos pagas por pieza. Para terminar tu pedido, elige todo lo que necesites para continuar con tu orden.</p>
 <div class="tiers"><span><b>1</b> pz $100</span><span><b>2</b> pzs $200</span><span><b>5</b> pzs $300</span><span><b>10</b> pzs $460</span><span><b>25</b> pzs $1,000</span><span><b>50</b> pzs $1,700</span><span><b>100</b> pzs $2,800</span></div>
 <h3 class="pt">Parte 1</h3><div id="rvp1"></div>
@@ -973,6 +992,33 @@ setTimeout(function(){show();setInterval(function(){if(!document.hidden)show()},
 .rvpk .cl .li button{width:30px;height:30px;border-radius:8px;border:0;background:#ff3d9a;color:#fff;font-size:17px;cursor:pointer}
 .rvpk .cl .li i{font-style:normal;min-width:22px;text-align:center;font-weight:800}
 .rvpk .hn{margin-top:8px;font-size:13px;color:#ffd08a;text-align:center}
+</style>
+<style>
+.rvgn .w{max-width:760px;margin:0 auto;position:relative;z-index:2}
+.rvgn h2{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.05em;text-transform:uppercase;font-size:clamp(30px,7vw,50px);margin:0 0 6px;text-align:center}
+.rvgn h2 b{font-weight:400;background:linear-gradient(90deg,#2de2d0,#ff3d9a,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rvgn .sub{text-align:center;color:#d6c8ee;margin:0 auto 22px;max-width:520px;font-size:15px}
+.rvgn .bx{border:1px solid rgba(45,226,208,.55);border-radius:20px;padding:clamp(16px,4vw,28px);background:linear-gradient(165deg,rgba(27,10,61,.95),rgba(42,15,77,.95));box-shadow:0 0 30px rgba(45,226,208,.15)}
+.rvgn label.l{display:block;font-size:14px;color:#d6c8ee;margin:0 0 8px;font-weight:600}
+.rvgn label.l b{color:#2de2d0}
+.rvgn .ch{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}
+.rvgn .ch button{padding:10px 2px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-family:'Anton',sans-serif;font-size:18px;line-height:1.1}
+.rvgn .ch button small{display:block;font-family:'Montserrat',Arial,sans-serif;font-size:11px;color:#d6c8ee;margin-top:2px}
+.rvgn .ch button.on{background:linear-gradient(135deg,#ff3d9a,#ff8a3d);border-color:transparent;box-shadow:0 0 16px rgba(255,61,154,.5)}
+.rvgn .ch button.on small{color:#fff}
+.rvgn input[type=range]{width:100%;accent-color:#ff3d9a;margin:2px 0 8px}
+.rvgn .qk{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.rvgn .qk button{padding:7px 14px;border-radius:99px;border:1px solid #2de2d0;background:rgba(45,226,208,.08);color:#2de2d0;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.rvgn .res{border-radius:16px;padding:18px;text-align:center;background:linear-gradient(135deg,rgba(31,211,107,.18),rgba(18,168,154,.18));border:1px solid #1fd36b}
+.rvgn .res small{display:block;color:#d6c8ee;font-size:14px}
+.rvgn .res strong{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(44px,12vw,68px);color:#fff;letter-spacing:.02em;line-height:1.1}
+.rvgn .res p{margin:4px 0 0;font-size:14px;color:#fff}
+.rvgn .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rvgn .g3 div{border-radius:12px;padding:12px 6px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.rvgn .g3 b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(19px,5vw,26px);color:#2de2d0}
+.rvgn .g3 span{font-size:12px;color:#d6c8ee}
+.rvgn .nt{margin:14px 0 0;font-size:12px;color:#b9a9d6;text-align:center}
+.rvgn .go{display:block;margin-top:16px;text-align:center;padding:16px;border-radius:12px;text-decoration:none;color:#fff;font-family:'Anton',sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:19px;background:linear-gradient(90deg,#ff3d9a,#ff8a3d);box-shadow:0 8px 22px rgba(255,61,154,.35)}
 </style>
 <style>
 .rvmu{position:fixed;left:16px;bottom:18px;z-index:9998;width:62px;height:62px;padding:0;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7a2cff,#ff3d9a);box-shadow:0 8px 24px rgba(122,44,255,.55),0 0 0 2px rgba(255,255,255,.35)}
